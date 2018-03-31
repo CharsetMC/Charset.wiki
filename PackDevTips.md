@@ -1,6 +1,6 @@
 # Modpack Developer Tips
 
-Last updated on 18th August 2017.
+Last updated on  31st March 2018.
 
 ## Taming modules.cfg
 
@@ -11,15 +11,10 @@ system had to be built to faciliate all of this while not harming the experience
 
 Charset's module configuration system is based around *profiles*. These provide a sane set of default settings for modpacks. There are four profiles:
 
-* STABLE - This is the default one and the one you should probably be using in production. Features in this one are very unlikely to get removed, at least within the scope of a Minecraft version, and they have also 
-received a fair amount of testing and refinement.
-* TESTING - This is the setting I encourage for environments which can deal with content disappearing - including production ones, if any exist. However, the primary environments I foresee using this setting are
-"Unstable" modpacks, smaller private servers or players who like having access to more experimental features. Features in this one are generally usable, but more bugs may appear and the features may be removed at any time.
-* UNSTABLE - Anything which compiles and has a minimum viable set of functionality goes in here. If you want *everything*, you can use this, but you probably shouldn't be using this in any environment in which world 
-breakage could cause problems.
-* VERY_UNSTABLE - Only accessible from a development environment; includes features which are unfinished and/or broken.
-
-The difference between TESTING and UNSTABLE really comes down to the level of initial testing/refinement a feature has received - UNSTABLE is far more likely to include features I consider unpolished. Which one you choose is up to you.
+* STABLE - It's stable and I probably won't remove it, at least not until the next Minecraft version.
+* TESTING - It's reasonably stable, but I'm not sure if it's going to stay.
+* EXPERIMENTAL - I feel confident enough in it to let people play with it. Nothing else is promised.
+* INDEV - No touchie, it probably doesn't work. (You can't enable this one outside of a dev environment.)
 
 By the way - If you're unsure which profile to pick, you can always ask me!
 
@@ -28,7 +23,7 @@ make sure it won't appear in the pack with future updates!
 
 In addition, you can manually force each module to be enabled or disabled in the "overrides" list - this is especially important as a few "niche" modules *are* off by default. They are marked as such, but their 
 profile is still visible. The default setting for each override is DEFAULT, which means that Charset will decide whether or not to load the module itself, based on your profile configuration and whether the 
-dependencies for a given module are present.
+dependencies for a given module are present. You can, alternatively, set them to ENABLE or DISABLE.
 
 ## Taming module/lib.cfg
 
@@ -41,6 +36,45 @@ sparingly and with caution.
 
 Available functionalities (DevTips also contains a list):
 
+* bonemeal, instantBonemeal: If tweak.bonemeal is installed, those let you configure which blocks can be bonemealed at all and which can be bonemealed instantly (old Minecraft behaviour).
 * carry: Allow a block to be carried by shift-middleclicking it.
 * doubleDoor: Allow a given door to be used by the double door tweak.
 * lock: Allow a given tile entity to be locked. (Tile entity registry name required)
+
+## CraftTweaker
+
+A few Charset modules come with CraftTweaker support. (Eventually, Charset will release its own scripting system, most likely based around LuaJ. However, that is not yet the case.)
+
+### Functionality Registry
+
+    mods.charset.Registry.allow("carry", "minecraft:stone");
+    mods.charset.Registry.allow("carry", <minecraft:stone>);
+    mods.charset.Registry.forbid("carry", "minecraft:stone");
+    mods.charset.Registry.forbid("carry", <minecraft:stone>);
+
+See the above section ("Taming module/lib.cfg") for details.
+
+### Material Registry
+
+    mods.charset.MaterialRegistry.registerTypes(<minecraft:stone>, "block", "stone");
+    mods.charset.MaterialRegistry.registerRelation(<minecraft:stone>, "brick", <minecraft:stonebrick>);
+
+Use this only when you have to. It's an internal Charset registry which lets you register blocks as "materials" for usage by, say, block reskinning. Many vanilla-originating block relations (woods, stones, metals) are supported, but not all of them are.
+
+### crafting.cauldron
+
+    mods.charset.Cauldron.addItemRecipe(<minecraft:dirt>, <liquid:water> * 100, <minecraft:diamond>)
+
+Creates a recipe in which at least 100 mB of water is used to convert one item of dirt to one item of diamond.
+
+    mods.charset.Cauldron.addItemRecipe(<minecraft:dirt>, <liquid:water> * 100, <minecraft:diamond>, false)
+
+Creates a recipe in which at least 100 mB of water is needed to convert one item of dirt to one item of diamond, but is not consumed.
+
+    mods.charset.Cauldron.addItemFluidRecipe(<minecraft:dirt>, <liquid:water> * 500, <minecraft:diamond>, <liquid:lava> * 500)
+
+Creates a recipe in which at least 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into 500 mB of lava.
+
+    mods.charset.Cauldron.addItemFluidRecipe(<minecraft:dirt>, <liquid:water> * 500, <minecraft:diamond>, <liquid:lava> * 500, true)
+
+Creates a recipe in which at least 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into at least 500 mB of lava. (If you had 1000 mB of water, it becomes 1000 mB of lava, say.)
