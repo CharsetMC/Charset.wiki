@@ -73,8 +73,8 @@ Creates a recipe in which at least 100 mB of water is needed to convert one item
 
     mods.charset.Cauldron.addItemFluidRecipe(<minecraft:dirt>, <liquid:water> * 500, <minecraft:diamond>, <liquid:lava> * 500)
 
-Creates a recipe in which at least 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into 500 mB of lava.
+Creates a recipe in which _exactly_ 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into 500 mB of lava.
 
     mods.charset.Cauldron.addItemFluidRecipe(<minecraft:dirt>, <liquid:water> * 500, <minecraft:diamond>, <liquid:lava> * 500, true)
 
-Creates a recipe in which at least 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into at least 500 mB of lava. (If you had 1000 mB of water, it becomes 1000 mB of lava, say.)
+Creates a recipe in which _at least_ 500 mB of water is needed to convert one item of dirt to one item of diamond, while turning the cauldron's contents into at least 500 mB of lava. (If you had 1000 mB of water, it becomes 1000 mB of lava, say.)
