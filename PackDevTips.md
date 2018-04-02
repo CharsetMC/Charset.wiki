@@ -38,14 +38,13 @@ Available functionalities (DevTips also contains a list):
 
 ### General
 
-* carry: Allow a block to be carried by shift-middleclicking it.
-* doubleDoor: Allow a given door to be used by the double door tweak.
-
 ### Module-specific
 
 * [immersion.stacks] immersionStacksFlat: Allow a given stack to be placed in in-world stacks in the "flat" manner.
 * [storage.locks] lock: Allow a given tile entity to be locked. (Tile entity registry name required)
 * [tweak.bonemeal] bonemeal, instantBonemeal: Those let you configure which blocks can be bonemealed at all and which can be bonemealed instantly (old Minecraft behaviour).
+* [tweak.carry] carry: Allow a block to be carried by shift-middleclicking it.
+* [tweak.doubleDoor] doubleDoor: Allow a given door to be used by the double door tweak.
 
 ## CraftTweaker
 
